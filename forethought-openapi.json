@@ -1,0 +1,53 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Forethought Conversations API",
+    "version": "1.0.0",
+    "description": "Read-only access to Forethought Solve conversation analytics."
+  },
+  "servers": [
+    { "url": "https://dashboard-api.forethought.ai" }
+  ],
+  "paths": {
+    "/analytics/solve/v0/conversations": {
+      "get": {
+        "operationId": "getConversations",
+        "summary": "Get Forethought conversations for a date range",
+        "description": "Returns one page of Forethought conversations between two timestamps. Use the next page token from the response to fetch more.",
+        "parameters": [
+          {
+            "name": "start_timestamp",
+            "in": "query",
+            "required": true,
+            "description": "Start of the range, as a unix timestamp",
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "end_timestamp",
+            "in": "query",
+            "required": true,
+            "description": "End of the range, as a unix timestamp",
+            "schema": { "type": "integer" }
+          },
+          {
+            "name": "next_page_token",
+            "in": "query",
+            "required": false,
+            "description": "Pagination token from the previous response",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of conversations",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "additionalProperties": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
